@@ -1,0 +1,372 @@
+{
+  "_info": [
+    "Robot config for Unitree-H1-style humanoid using Blender/Mixamo 78-joint BVH.",
+    "Three column types:",
+    "  position   - raw BVH position channel x scale (metres)",
+    "  quaternion - root ZYX Euler converted to quaternion (4 cols: name_x/y/z/w)",
+    "  rotation   - single Euler angle with multiplier, offset_deg, min/max clamp",
+    "",
+    "Joint names match the HIERARCHY in output.bvh exactly."
+  ],
+
+  "columns": [
+
+    {
+      "name":         "pos_x",
+      "type":         "position",
+      "_comment":     "Hips X position. scale=0.01 converts BVH cm -> metres.",
+      "bvh_joint":   "Hips",
+      "bvh_channel": "Xposition",
+      "scale":        0.01
+    },
+    {
+      "name":         "pos_y",
+      "type":         "position",
+      "_comment":     "Hips Y position (vertical).",
+      "bvh_joint":   "Hips",
+      "bvh_channel": "Yposition",
+      "scale":        0.01
+    },
+    {
+      "name":         "pos_z",
+      "type":         "position",
+      "_comment":     "Hips Z position (depth).",
+      "bvh_joint":   "Hips",
+      "bvh_channel": "Zposition",
+      "scale":        0.01
+    },
+
+    {
+      "name":        "quat",
+      "type":        "quaternion",
+      "_comment":    "Hips orientation. Expands to quat_x, quat_y, quat_z, quat_w.",
+      "bvh_joint":  "Hips",
+      "euler_order": "ZYX"
+    },
+
+    {
+      "name":      "left_hip_pitch_joint",
+      "type":      "rotation",
+      "_comment":  "LeftLeg X-rotation -> sagittal (flex/extend)",
+      "bvh_joint": "LeftLeg",
+      "bvh_axis":  "X",
+      "min_deg":   -120.0,
+      "max_deg":    60.0,
+      "multiplier": 1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "left_hip_roll_joint",
+      "type":      "rotation",
+      "_comment":  "LeftLeg Z-rotation -> frontal (abduction/adduction)",
+      "bvh_joint": "LeftLeg",
+      "bvh_axis":  "Z",
+      "min_deg":   -45.0,
+      "max_deg":    45.0,
+      "multiplier": 1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "left_hip_yaw_joint",
+      "type":      "rotation",
+      "_comment":  "LeftLeg Y-rotation -> internal/external rotation",
+      "bvh_joint": "LeftLeg",
+      "bvh_axis":  "Y",
+      "min_deg":   -45.0,
+      "max_deg":    45.0,
+      "multiplier": 1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "left_knee_joint",
+      "type":      "rotation",
+      "_comment":  "LeftShin Z-rotation -> knee flex/extend",
+      "bvh_joint": "LeftShin",
+      "bvh_axis":  "Z",
+      "min_deg":   -150.0,
+      "max_deg":    0.0,
+      "multiplier": 1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "left_ankle_pitch_joint",
+      "type":      "rotation",
+      "_comment":  "LeftFoot X-rotation -> plantarflexion/dorsiflexion",
+      "bvh_joint": "LeftFoot",
+      "bvh_axis":  "X",
+      "min_deg":   -45.0,
+      "max_deg":    45.0,
+      "multiplier": 1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "left_ankle_roll_joint",
+      "type":      "rotation",
+      "_comment":  "LeftFoot Z-rotation -> inversion/eversion",
+      "bvh_joint": "LeftFoot",
+      "bvh_axis":  "Z",
+      "min_deg":   -30.0,
+      "max_deg":    30.0,
+      "multiplier": 1.0,
+      "offset_deg": 0.0
+    },
+
+    {
+      "name":      "right_hip_pitch_joint",
+      "type":      "rotation",
+      "_comment":  "RightLeg X-rotation -> sagittal",
+      "bvh_joint": "RightLeg",
+      "bvh_axis":  "X",
+      "min_deg":   -120.0,
+      "max_deg":    60.0,
+      "multiplier": 1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "right_hip_roll_joint",
+      "type":      "rotation",
+      "_comment":  "RightLeg Z-rotation -> frontal. Inverted for right-side symmetry.",
+      "bvh_joint": "RightLeg",
+      "bvh_axis":  "Z",
+      "min_deg":   -45.0,
+      "max_deg":    45.0,
+      "multiplier": -1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "right_hip_yaw_joint",
+      "type":      "rotation",
+      "_comment":  "RightLeg Y-rotation -> transverse. Inverted for right-side symmetry.",
+      "bvh_joint": "RightLeg",
+      "bvh_axis":  "Y",
+      "min_deg":   -45.0,
+      "max_deg":    45.0,
+      "multiplier": -1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "right_knee_joint",
+      "type":      "rotation",
+      "_comment":  "RightShin Z-rotation -> knee flex/extend. Inverted right side.",
+      "bvh_joint": "RightShin",
+      "bvh_axis":  "Z",
+      "min_deg":   -150.0,
+      "max_deg":    0.0,
+      "multiplier": -1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "right_ankle_pitch_joint",
+      "type":      "rotation",
+      "_comment":  "RightFoot X-rotation -> plantarflexion/dorsiflexion",
+      "bvh_joint": "RightFoot",
+      "bvh_axis":  "X",
+      "min_deg":   -45.0,
+      "max_deg":    45.0,
+      "multiplier": 1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "right_ankle_roll_joint",
+      "type":      "rotation",
+      "_comment":  "RightFoot Z-rotation -> inversion/eversion. Inverted right side.",
+      "bvh_joint": "RightFoot",
+      "bvh_axis":  "Z",
+      "min_deg":   -30.0,
+      "max_deg":    30.0,
+      "multiplier": -1.0,
+      "offset_deg": 0.0
+    },
+
+    {
+      "name":      "waist_yaw_joint",
+      "type":      "rotation",
+      "_comment":  "Spine1 Y-rotation -> axial twist",
+      "bvh_joint": "Spine1",
+      "bvh_axis":  "Y",
+      "min_deg":   -45.0,
+      "max_deg":    45.0,
+      "multiplier": 1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "waist_roll_joint",
+      "type":      "rotation",
+      "_comment":  "Spine1 Z-rotation -> lateral bend",
+      "bvh_joint": "Spine1",
+      "bvh_axis":  "Z",
+      "min_deg":   -30.0,
+      "max_deg":    30.0,
+      "multiplier": 1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "waist_pitch_joint",
+      "type":      "rotation",
+      "_comment":  "Spine1 X-rotation -> forward/back bend",
+      "bvh_joint": "Spine1",
+      "bvh_axis":  "X",
+      "min_deg":   -45.0,
+      "max_deg":    45.0,
+      "multiplier": 1.0,
+      "offset_deg": 0.0
+    },
+
+    {
+      "name":      "left_shoulder_pitch_joint",
+      "type":      "rotation",
+      "_comment":  "LeftArm X-rotation -> forward/back raise",
+      "bvh_joint": "LeftArm",
+      "bvh_axis":  "X",
+      "min_deg":   -180.0,
+      "max_deg":    60.0,
+      "multiplier": 1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "left_shoulder_roll_joint",
+      "type":      "rotation",
+      "_comment":  "LeftArm Z-rotation -> lateral abduction",
+      "bvh_joint": "LeftArm",
+      "bvh_axis":  "Z",
+      "min_deg":   -30.0,
+      "max_deg":    180.0,
+      "multiplier": 1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "left_shoulder_yaw_joint",
+      "type":      "rotation",
+      "_comment":  "LeftArm Y-rotation -> internal/external rotation",
+      "bvh_joint": "LeftArm",
+      "bvh_axis":  "Y",
+      "min_deg":   -90.0,
+      "max_deg":    90.0,
+      "multiplier": 1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "left_elbow_joint",
+      "type":      "rotation",
+      "_comment":  "LeftForeArm Z-rotation -> flex/extend. Inverted motor.",
+      "bvh_joint": "LeftForeArm",
+      "bvh_axis":  "Z",
+      "min_deg":   -150.0,
+      "max_deg":    0.0,
+      "multiplier": -1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "left_wrist_roll_joint",
+      "type":      "rotation",
+      "_comment":  "LeftHand Z-rotation -> pronation/supination",
+      "bvh_joint": "LeftHand",
+      "bvh_axis":  "Z",
+      "min_deg":   -90.0,
+      "max_deg":    90.0,
+      "multiplier": 1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "left_wrist_pitch_joint",
+      "type":      "rotation",
+      "_comment":  "LeftHand X-rotation -> flexion/extension",
+      "bvh_joint": "LeftHand",
+      "bvh_axis":  "X",
+      "min_deg":   -80.0,
+      "max_deg":    80.0,
+      "multiplier": 1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "left_wrist_yaw_joint",
+      "type":      "rotation",
+      "_comment":  "LeftHand Y-rotation -> radial/ulnar deviation",
+      "bvh_joint": "LeftHand",
+      "bvh_axis":  "Y",
+      "min_deg":   -45.0,
+      "max_deg":    45.0,
+      "multiplier": 1.0,
+      "offset_deg": 0.0
+    },
+
+    {
+      "name":      "right_shoulder_pitch_joint",
+      "type":      "rotation",
+      "_comment":  "RightArm X-rotation -> forward/back raise",
+      "bvh_joint": "RightArm",
+      "bvh_axis":  "X",
+      "min_deg":   -180.0,
+      "max_deg":    60.0,
+      "multiplier": 1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "right_shoulder_roll_joint",
+      "type":      "rotation",
+      "_comment":  "RightArm Z-rotation -> lateral abduction. Inverted right side.",
+      "bvh_joint": "RightArm",
+      "bvh_axis":  "Z",
+      "min_deg":   -180.0,
+      "max_deg":    30.0,
+      "multiplier": -1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "right_shoulder_yaw_joint",
+      "type":      "rotation",
+      "_comment":  "RightArm Y-rotation -> internal/external rotation. Inverted.",
+      "bvh_joint": "RightArm",
+      "bvh_axis":  "Y",
+      "min_deg":   -90.0,
+      "max_deg":    90.0,
+      "multiplier": -1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "right_elbow_joint",
+      "type":      "rotation",
+      "_comment":  "RightForeArm Z-rotation -> flex/extend",
+      "bvh_joint": "RightForeArm",
+      "bvh_axis":  "Z",
+      "min_deg":    0.0,
+      "max_deg":    150.0,
+      "multiplier": 1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "right_wrist_roll_joint",
+      "type":      "rotation",
+      "_comment":  "RightHand Z-rotation -> pronation/supination. Inverted right side.",
+      "bvh_joint": "RightHand",
+      "bvh_axis":  "Z",
+      "min_deg":   -90.0,
+      "max_deg":    90.0,
+      "multiplier": -1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "right_wrist_pitch_joint",
+      "type":      "rotation",
+      "_comment":  "RightHand X-rotation -> flexion/extension",
+      "bvh_joint": "RightHand",
+      "bvh_axis":  "X",
+      "min_deg":   -80.0,
+      "max_deg":    80.0,
+      "multiplier": 1.0,
+      "offset_deg": 0.0
+    },
+    {
+      "name":      "right_wrist_yaw_joint",
+      "type":      "rotation",
+      "_comment":  "RightHand Y-rotation -> radial/ulnar deviation. Inverted right side.",
+      "bvh_joint": "RightHand",
+      "bvh_axis":  "Y",
+      "min_deg":   -45.0,
+      "max_deg":    45.0,
+      "multiplier": -1.0,
+      "offset_deg": 0.0
+    }
+
+  ]
+}
